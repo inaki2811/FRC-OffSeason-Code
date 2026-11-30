@@ -57,6 +57,8 @@ import frc.robot.subsystems.swerve.SwerveModuleIO;
 import frc.robot.subsystems.swerve.SwerveModuleIOHardware;
 import frc.robot.subsystems.swerve.SwerveModuleIOSim;
 import frc.robot.subsystems.swerve.commands.Drive;
+import edu.wpi.first.networktables.GenericEntry;
+import edu.wpi.first.wpilibj.shuffleboard.Shuffleboard;
 /**
  * Gestor centralizado de subsistemas y estados del robot.
  *
@@ -106,6 +108,8 @@ public final class SubsystemManager {
     boolean isSimulation;
     SwerveDriveSimulation driveSim;
 
+
+    private final GenericEntry simpleShootSpeedEntry;
     /**
      * Crea el gestor de subsistemas e inicializa todos los subsistemas
      * del robot.
@@ -194,6 +198,10 @@ public final class SubsystemManager {
         this.poseTracker = new PoseTracker(gyroIO, moduleIOs, alliance, new Pose2d(3.570, 7.427, new Rotation2d(0)));
 
         //this.tejuino = new TejuinoBoard();
+
+        this.simpleShootSpeedEntry = Shuffleboard.getTab("Tuning")
+            .add("Speed Shoot Simple", 76.23) 
+            .getEntry();
     }
 
     /**
@@ -410,7 +418,7 @@ public final class SubsystemManager {
                                 Drive.assistY = true;
                             } else {
                                 Drive.targetPose = new Pose2d(calculateAimPose().getTranslation(), new Rotation2d(0));
-                                Drive.assistX = false;
+                                Drive.assistX = false;  
                                 Drive.assistY = false;
                             }
                             Drive.assistTheta = true;
@@ -418,34 +426,52 @@ public final class SubsystemManager {
                             Drive.onAimTolerance = false;
                             //tejuino.all_leds_red(1);
                             //tejuino.all_leds_red(2);
-                        })//,
+                        }),
 
-                        //shooter.setVelocityCommand(0).until(() -> Drive.onAimTolerance)
-                        //    .andThen(
-                        //    new ParallelCommandGroup(
-                        //        shooter.setVelocityCommand(76.23),
-                        //        new SequentialCommandGroup(
-                        //            new WaitCommand(1),
-                        //            new ParallelCommandGroup(
-                        //                intake.pushCommand(),
-                        //                chaneler.feedCommand(),
-                        //                indexer.feedCommand()
-                        //            )
-                        //        )
-                        //    )    
-                        //),
-                        //shooter.setVelocityCommand(76.23),
-                        //new SequentialCommandGroup(
-                        //    new WaitCommand(1),
-                        //    new ParallelCommandGroup(
-                        //        intake.pushCommand(),
-                        //        chaneler.feedCommand(),
-                        //        indexer.feedCommand()
-                        //    )
-                        //)
-                    )
+                        shooter.setVelocityCommand(0).until(() -> Drive.onAimTolerance)
+                            .andThen(
+                            new ParallelCommandGroup(
+                                shooter.setVelocityCommand(76.23),
+                                new SequentialCommandGroup(
+                                    new WaitCommand(1),
+                                    new ParallelCommandGroup(
+                                        intake.pushCommand(),
+                                        chaneler.feedCommand(),
+                                        indexer.feedCommand()
+)
+                                )
+                            )
+                        ) 
+                    ) 
                 );
                 break;
+
+            case SHOOT_SIMPLE:
+            double liveSimpleSpeed = simpleShootSpeedEntry.getDouble(48);
+
+                CommandScheduler.getInstance().schedule(
+                    new ParallelCommandGroup(
+                        new InstantCommand(() -> {
+                            Drive.assistX = false;
+                            Drive.assistY = false;
+                            Drive.assistTheta = false;
+                            Drive.aimEnabled = false;
+                            Drive.onAimTolerance = false;
+
+                        }),
+                        shooter.setVelocityCommand(liveSimpleSpeed  ),
+                        new SequentialCommandGroup(
+                            new WaitCommand(1),
+                            new ParallelCommandGroup(
+                                intake.pushCommand(),
+                                chaneler.feedCommand(),
+                                indexer.feedCommand()
+                            )
+                        )
+                    )
+                );
+                break; 
+
             case SAVE_INTAKE:
                 CommandScheduler.getInstance().schedule(
                     new ParallelCommandGroup(

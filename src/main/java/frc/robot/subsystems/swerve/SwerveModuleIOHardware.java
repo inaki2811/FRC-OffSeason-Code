@@ -89,9 +89,9 @@ public class SwerveModuleIOHardware implements SwerveModuleIO {
     ) {
         this.absoluteEncoderOffsetRad = absoluteOffsetRad;
 
-        this.absoluteEncoder = new CANcoder(absoluteEncoderId, new CANBus("cleopatra"));
-        this.driveMotor      = new TalonFX(driveTalonFxId,    new CANBus("cleopatra"));
-        this.turningMotor    = new TalonFX(turningTalonFxId,  new CANBus("cleopatra"));
+        this.absoluteEncoder = new CANcoder(absoluteEncoderId);
+        this.driveMotor      = new TalonFX(driveTalonFxId);
+        this.turningMotor    = new TalonFX(turningTalonFxId);
 
         this.driveConfig   = new TalonFXConfiguration();
         this.turningConfig = new TalonFXConfiguration();
@@ -180,22 +180,22 @@ public class SwerveModuleIOHardware implements SwerveModuleIO {
 
     private void configureMotors() {
         driveConfig.CurrentLimits.SupplyCurrentLimitEnable  = true;
-        driveConfig.CurrentLimits.SupplyCurrentLimit        = 50;
+        driveConfig.CurrentLimits.SupplyCurrentLimit        = 70;
         driveConfig.CurrentLimits.StatorCurrentLimitEnable  = true;
-        driveConfig.CurrentLimits.StatorCurrentLimit        = 50;
-        driveConfig.TorqueCurrent.PeakForwardTorqueCurrent  = 50;
-        driveConfig.TorqueCurrent.PeakReverseTorqueCurrent  = -50;
+        driveConfig.CurrentLimits.StatorCurrentLimit        = 70;
+        driveConfig.TorqueCurrent.PeakForwardTorqueCurrent  = 60;
+        driveConfig.TorqueCurrent.PeakReverseTorqueCurrent  = -60;
         driveConfig.MotorOutput.NeutralMode                 = NeutralModeValue.Brake;
         driveConfig.MotorOutput.Inverted                    = InvertedValue.Clockwise_Positive;
         driveConfig.Feedback.SensorToMechanismRatio         = 1.0 / SwerveConfig.ROT_2_M;
         driveConfig.Audio.AllowMusicDurDisable = true;
 
         turningConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
-        turningConfig.CurrentLimits.SupplyCurrentLimit       = 20;
+        turningConfig.CurrentLimits.SupplyCurrentLimit       = 40;
         turningConfig.CurrentLimits.StatorCurrentLimitEnable = true;
         turningConfig.CurrentLimits.StatorCurrentLimit       = 40;
-        turningConfig.TorqueCurrent.PeakForwardTorqueCurrent = 60;
-        turningConfig.TorqueCurrent.PeakReverseTorqueCurrent = -60;
+        turningConfig.TorqueCurrent.PeakForwardTorqueCurrent = 40;
+        turningConfig.TorqueCurrent.PeakReverseTorqueCurrent = -40;
         turningConfig.MotorOutput.NeutralMode                = NeutralModeValue.Brake;
         turningConfig.MotorOutput.Inverted                   = InvertedValue.CounterClockwise_Positive;
         turningConfig.Feedback.SensorToMechanismRatio        = 1.0 / SwerveConfig.ROT_2_RAD;

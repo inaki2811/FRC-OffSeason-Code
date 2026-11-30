@@ -1,0 +1,136 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 4.414279600570612,
+        "y": 0.5221540656205423
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 6.0020920015631525,
+        "y": 0.8337419974624338
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 7.610128388017117,
+        "y": 1.337289586305278
+      },
+      "prevControl": {
+        "x": 7.077070662370684,
+        "y": 0.7461906840403155
+      },
+      "nextControl": {
+        "x": 8.224279361560662,
+        "y": 2.018311450956638
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 7.312539229671896,
+        "y": 4.106162624821684
+      },
+      "prevControl": {
+        "x": 8.044187716422758,
+        "y": 3.8930329628700933
+      },
+      "nextControl": {
+        "x": 6.119528811916087,
+        "y": 4.453687305929378
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 4.647175463623395,
+        "y": 2.2041797432239663
+      },
+      "prevControl": {
+        "x": 5.5741894439735695,
+        "y": 2.4743858899998785
+      },
+      "nextControl": {
+        "x": 3.837696619214163,
+        "y": 1.9682327520450262
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 2.344094151212553,
+        "y": 3.265149786019972
+      },
+      "prevControl": {
+        "x": 2.989647927179644,
+        "y": 2.8999741214371606
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": null
+    }
+  ],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 1.5302904564315367,
+      "rotationDegrees": 74.39347968176739
+    },
+    {
+      "waypointRelativePos": 2.5586353944563065,
+      "rotationDegrees": 179.0
+    }
+  ],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [
+    {
+      "name": "Travel",
+      "waypointRelativePos": 0,
+      "endWaypointRelativePos": null,
+      "command": null
+    },
+    {
+      "name": "Intake",
+      "waypointRelativePos": 0.5293720459149213,
+      "endWaypointRelativePos": null,
+      "command": null
+    },
+    {
+      "name": "Travel",
+      "waypointRelativePos": 2.398379473328837,
+      "endWaypointRelativePos": null,
+      "command": null
+    },
+    {
+      "name": "Shoot",
+      "waypointRelativePos": 4.0,
+      "endWaypointRelativePos": null,
+      "command": null
+    }
+  ],
+  "globalConstraints": {
+    "maxVelocity": 3.0,
+    "maxAcceleration": 36.0,
+    "maxAngularVelocity": 402.0,
+    "maxAngularAcceleration": 1020.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 14.036243467926424
+  },
+  "reversed": false,
+  "folder": "Bumper",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 90.0
+  },
+  "useDefaultConstraints": true
+}

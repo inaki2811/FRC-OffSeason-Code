@@ -82,5 +82,7 @@ public enum RobotState  {
      * </ul>
      * Se accede mediante botón Y del controlador Xbox.
      */
-    SAVE_INTAKE
+    SAVE_INTAKE,
+
+    SHOOT_SIMPLE
 }

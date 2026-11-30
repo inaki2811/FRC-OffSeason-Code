@@ -1,0 +1,182 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 3.0815977175463622,
+        "y": 3.8085734664764628
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 3.794299452655039,
+        "y": 2.9080953290692744
+      },
+      "isLocked": false,
+      "linkedName": "TrenchDownEnd"
+    },
+    {
+      "anchor": {
+        "x": 3.198045649079864,
+        "y": 0.6386019971537962
+      },
+      "prevControl": {
+        "x": 2.948045850371245,
+        "y": 0.6382847501681468
+      },
+      "nextControl": {
+        "x": 4.401156069876515,
+        "y": 0.640128731000674
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 6.031611982888708,
+        "y": 0.6386019971537962
+      },
+      "prevControl": {
+        "x": 5.755308195841558,
+        "y": 0.6310638589583819
+      },
+      "nextControl": {
+        "x": 6.281518995902258,
+        "y": 0.645419976813908
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 7.196091298152619,
+        "y": 2.679963855421686
+      },
+      "prevControl": {
+        "x": 7.344861497756163,
+        "y": 2.47904738593767
+      },
+      "nextControl": {
+        "x": 6.646109105742071,
+        "y": 3.4227233641988293
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 6.368017118409393,
+        "y": 3.8732667617757643
+      },
+      "prevControl": {
+        "x": 6.632869378786809,
+        "y": 3.8030902767190233
+      },
+      "nextControl": {
+        "x": 6.126356287393729,
+        "y": 3.937298337992648
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 6.510342368052759,
+        "y": 0.6386019971537962
+      },
+      "prevControl": {
+        "x": 6.753656242246202,
+        "y": 0.5811706588011423
+      },
+      "nextControl": {
+        "x": 6.177648230224989,
+        "y": 0.7171304808289203
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 2.460542082746055,
+        "y": 0.806804564914138
+      },
+      "prevControl": {
+        "x": 2.7091406175811437,
+        "y": 0.5616993623707619
+      },
+      "nextControl": {
+        "x": 2.1226910029306216,
+        "y": 1.1399081264560145
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 1.3855421686746987,
+        "y": 2.679963855421686
+      },
+      "prevControl": {
+        "x": 1.4904185715261604,
+        "y": 2.453025669730212
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": null
+    }
+  ],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 0.9999999999999665,
+      "rotationDegrees": 0.0
+    },
+    {
+      "waypointRelativePos": 1.9402985074626526,
+      "rotationDegrees": 0.0
+    },
+    {
+      "waypointRelativePos": 4.104477611940309,
+      "rotationDegrees": 180.0
+    },
+    {
+      "waypointRelativePos": 5.044776119402936,
+      "rotationDegrees": 180.0
+    },
+    {
+      "waypointRelativePos": 5.716417910447767,
+      "rotationDegrees": 180.0
+    }
+  ],
+  "constraintZones": [],
+  "pointTowardsZones": [
+    {
+      "fieldPosition": {
+        "x": 4.62,
+        "y": 4.0
+      },
+      "rotationOffset": 0.0,
+      "minWaypointRelativePos": 7.0,
+      "maxWaypointRelativePos": 7.0,
+      "name": "Point Towards Zone"
+    }
+  ],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 3.0,
+    "maxAcceleration": 36.0,
+    "maxAngularVelocity": 402.0,
+    "maxAngularAcceleration": 1020.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 22.57662307788685
+  },
+  "reversed": false,
+  "folder": "Trench",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 4.7636416907262955
+  },
+  "useDefaultConstraints": true
+}

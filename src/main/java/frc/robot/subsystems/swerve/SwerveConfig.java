@@ -24,34 +24,34 @@ public final class SwerveConfig {
     // --------------------------------------------------------------------
 
     /** CAN ID del motor de tracción del módulo delantero izquierdo. */
-    public static final int FL_PWR = 4;
+    public static final int FL_PWR = 4+10;
     /** CAN ID del motor de tracción del módulo delantero derecho. */
-    public static final int FR_PWR = 3;
+    public static final int FR_PWR = 3+10;
     /** CAN ID del motor de tracción del módulo trasero izquierdo. */
-    public static final int BL_PWR = 2;
+    public static final int BL_PWR = 2+10;
     /** CAN ID del motor de tracción del módulo trasero derecho. */
-    public static final int BR_PWR = 1;
+    public static final int BR_PWR = 1+10;
 
     /** CAN ID del motor de giro del módulo delantero izquierdo. */
-    public static final int FL_STR = 8;
+    public static final int FL_STR = 8+10;
     /** CAN ID del motor de giro del módulo delantero derecho. */
-    public static final int FR_STR = 7;
+    public static final int FR_STR = 7+10;
     /** CAN ID del motor de giro del módulo trasero izquierdo. */
-    public static final int BL_STR = 6;
+    public static final int BL_STR = 6+10;
     /** CAN ID del motor de giro del módulo trasero derecho. */
-    public static final int BR_STR = 5;
+    public static final int BR_STR = 5+10;
 
     /** CAN ID del encoder absoluto del módulo delantero izquierdo. */
-    public static final int FL_ENC = 12;
+    public static final int FL_ENC = 12+10;
     /** CAN ID del encoder absoluto del módulo delantero derecho. */
-    public static final int FR_ENC = 11;
+    public static final int FR_ENC = 11+10;
     /** CAN ID del encoder absoluto del módulo trasero izquierdo. */
-    public static final int BL_ENC = 10;
+    public static final int BL_ENC = 10+10;
     /** CAN ID del encoder absoluto del módulo trasero derecho. */
-    public static final int BR_ENC = 9;
+    public static final int BR_ENC = 9+10;
 
     /** CAN ID del gyro Pigeon2 usado como IMU principal. */
-    public static final int PIGEON = 13;
+    public static final int PIGEON = 13+10;
 
     // --------------------------------------------------------------------
     // GEOMETRÍA Y CONVERSIONES
@@ -240,7 +240,7 @@ public final class SwerveConfig {
     public static final double I_Y = 0.0;
     public static final double D_Y = 0.1;
 
-    public static final double P_Z = 1;
+    public static final double P_Z = 5;
     public static final double I_Z = 0.1;
     public static final double D_Z = 0.0;
     

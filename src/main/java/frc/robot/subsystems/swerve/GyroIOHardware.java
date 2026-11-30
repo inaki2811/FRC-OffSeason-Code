@@ -50,7 +50,7 @@ public class GyroIOHardware implements GyroIO {
     // -----------------------------------------------------------------------
 
     public GyroIOHardware() {
-        this.pigeon = new Pigeon2(SwerveConfig.PIGEON, new CANBus("cleopatra"));
+        this.pigeon = new Pigeon2(SwerveConfig.PIGEON);
 
         // Captura StatusSignals.
         yaw      = pigeon.getYaw();

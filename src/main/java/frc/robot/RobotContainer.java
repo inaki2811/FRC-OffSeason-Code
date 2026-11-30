@@ -10,10 +10,12 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 
 import com.pathplanner.lib.auto.AutoBuilder;
 
+import frc.robot.subsystems.swerve.PoseTracker;
 import frc.robot.subsystems.swerve.SwerveConfig;
 import frc.robot.utils.PathPlannerAutoBuilder;
 
 import edu.wpi.first.math.geometry.Pose2d;
+import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -31,13 +33,17 @@ import edu.wpi.first.wpilibj2.command.button.Trigger;
 public class RobotContainer {
 
   /** Controlador Xbox del driver (puerto 0). */
-  private final XboxController driverJoystick;
+  private final XboxController driverJoystick1;
+
+  private final XboxController driverJoystick2;
 
   /** Gestor centralizado de subsistemas y estados del robot. */
   public final SubsystemManager subsystemManager;
 
   /** Chooser de comandos autónomos para selección en SmartDashboard/Shuffleboard. */
   private final SendableChooser<Command> autoChooser;
+
+  private final PoseTracker poseTracker;
 
   Alliance alliance;
 
@@ -49,11 +55,14 @@ public class RobotContainer {
    */
   public RobotContainer(boolean isSimulation) {
 
-    this.driverJoystick = new XboxController(0);
+    this.driverJoystick1 = new XboxController(0);
+    this.driverJoystick2 = new XboxController(1);
 
     this.alliance = DriverStation.getAlliance().orElse(Alliance.Blue);
 
     this.subsystemManager = new SubsystemManager(alliance, new Pose2d(), isSimulation);
+
+    poseTracker = subsystemManager.getPoseTracker();
 
     configureBindings();
 
@@ -78,12 +87,13 @@ public class RobotContainer {
    * 
    * Establece el estado inicial a TRAVEL para permitir la conducción normal.
    */
-  public void initializeTeleOp() {
+  public void initializeRobot() {
     SwerveConfig.orchestra.stop();
     SwerveConfig.orchestra.clearInstruments();
     subsystemManager.executeState(RobotState.TRAVEL);
   }
 
+ 
   /**
    * Configura los bindings de comandos del operador.
    * 
@@ -114,23 +124,41 @@ public class RobotContainer {
 
     
     subsystemManager.configureTravelControls(
-        () -> -driverJoystick.getLeftY() * sideMultiplier,
-        () -> -driverJoystick.getLeftX() * sideMultiplier,
-        () -> -driverJoystick.getRightX(),
-        () -> driverJoystick.getAButton()
+        () -> -driverJoystick1.getLeftY() * sideMultiplier,
+        () -> -driverJoystick1.getLeftX() * sideMultiplier,
+        () -> -driverJoystick1.getRightX(),
+        () -> driverJoystick2.getAButton()
     );
 
-    final Trigger travelTrigger = new Trigger(() -> driverJoystick.getXButton());
+
+    final Trigger travelTrigger = new Trigger(() -> driverJoystick1.getXButton());
     travelTrigger.onTrue(new InstantCommand(() -> subsystemManager.executeState(RobotState.TRAVEL)));
 
-    final Trigger intakeTrigger = new Trigger(() -> driverJoystick.getLeftTriggerAxis() > 0.5);
+    final Trigger intakeTrigger = new Trigger(() -> driverJoystick1.getLeftTriggerAxis() > 0.5);
     intakeTrigger.onTrue(new InstantCommand(() -> subsystemManager.executeState(RobotState.INTAKE)));
     
-    final Trigger shooterTrigger = new Trigger(() -> driverJoystick.getRightTriggerAxis() > 0.5);
+    final Trigger shooterTrigger = new Trigger(() -> driverJoystick1.getRightTriggerAxis() > 0.5);
     shooterTrigger.onTrue(new InstantCommand(() -> subsystemManager.executeState(RobotState.SHOOT)));
 
-    final Trigger saveIntakeTrigger = new Trigger(() -> driverJoystick.getYButton());
+    final Trigger saveIntakeTrigger = new Trigger(() -> driverJoystick1.getYButton());
     saveIntakeTrigger.onTrue(new InstantCommand(() -> subsystemManager.executeState(RobotState.SAVE_INTAKE)));
+
+    final Trigger shootSimpleTrigger = new Trigger(() -> driverJoystick1.getRightBumperButton());
+    shootSimpleTrigger.onTrue(new InstantCommand(() -> subsystemManager.executeState(RobotState.SHOOT_SIMPLE)));
+
+    final Trigger resetOdometryTriggerBlue = new Trigger(() -> driverJoystick1.getBButton());
+        resetOdometryTriggerBlue.onTrue(new InstantCommand(() -> {
+          poseTracker.resetOdometry(new Pose2d(0.47, 7.63, new Rotation2d(0)));
+        }
+      )
+    );
+  
+    final Trigger resetOdometryTriggerRed = new Trigger(() -> driverJoystick1.getYButton());
+        resetOdometryTriggerRed.onTrue(new InstantCommand(() -> {
+          poseTracker.resetOdometry(new Pose2d(0.47, 7.63, new Rotation2d(0)));    
+        }
+      )
+    );
   }  
   
 

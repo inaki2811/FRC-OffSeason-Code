@@ -49,8 +49,8 @@ public class PathPlannerAutoBuilder  {
 
         /* Aquí se registran los comandos nombrados */
         NamedCommands.registerCommand("Intake", new InstantCommand(() -> subsystemManager.scheduleState(RobotState.INTAKE)));
-        NamedCommands.registerCommand("Shoot", new InstantCommand(() -> subsystemManager.scheduleState(RobotState.SHOOT)));
+        NamedCommands.registerCommand("Shoot", new InstantCommand(() -> subsystemManager.scheduleState(RobotState.SHOOT_SIMPLE)));
         NamedCommands.registerCommand("Travel", new InstantCommand(() -> subsystemManager.scheduleState(RobotState.TRAVEL)));
-    }
+    } 
     
 }
