@@ -180,9 +180,9 @@ public class SwerveModuleIOHardware implements SwerveModuleIO {
 
     private void configureMotors() {
         driveConfig.CurrentLimits.SupplyCurrentLimitEnable  = true;
-        driveConfig.CurrentLimits.SupplyCurrentLimit        = 70;
+        driveConfig.CurrentLimits.SupplyCurrentLimit        = 40;
         driveConfig.CurrentLimits.StatorCurrentLimitEnable  = true;
-        driveConfig.CurrentLimits.StatorCurrentLimit        = 70;
+        driveConfig.CurrentLimits.StatorCurrentLimit        = 40;
         driveConfig.TorqueCurrent.PeakForwardTorqueCurrent  = 60;
         driveConfig.TorqueCurrent.PeakReverseTorqueCurrent  = -60;
         driveConfig.MotorOutput.NeutralMode                 = NeutralModeValue.Brake;
@@ -191,9 +191,9 @@ public class SwerveModuleIOHardware implements SwerveModuleIO {
         driveConfig.Audio.AllowMusicDurDisable = true;
 
         turningConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
-        turningConfig.CurrentLimits.SupplyCurrentLimit       = 40;
+        turningConfig.CurrentLimits.SupplyCurrentLimit       = 30;
         turningConfig.CurrentLimits.StatorCurrentLimitEnable = true;
-        turningConfig.CurrentLimits.StatorCurrentLimit       = 40;
+        turningConfig.CurrentLimits.StatorCurrentLimit       = 30;
         turningConfig.TorqueCurrent.PeakForwardTorqueCurrent = 40;
         turningConfig.TorqueCurrent.PeakReverseTorqueCurrent = -40;
         turningConfig.MotorOutput.NeutralMode                = NeutralModeValue.Brake;
